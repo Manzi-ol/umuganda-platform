@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+.DS_Store
+Thumbs.db
+*.log
+
+# generated icons are reproducible from scripts/make-icons.mjs,
+# but committing them keeps CI deploys simple
+!public/icons/*.png
