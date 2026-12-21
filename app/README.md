@@ -83,6 +83,8 @@ The bundled `src/db/geography.json` is generated — never hand-edited — from 
 
 Everything lives in IndexedDB under the database `umuganda`. The only seeded table is `villages` (14,823 reference units, with cell, sector, district and province ids and names denormalised on each row). Every other table starts empty and belongs to the officer who captured it. `seedGeography()` re-seeds when the local count differs from the bundled file, so a browser that still holds an earlier Muhanga-only database picks up the full set on next load.
 
+For a **local review only**, `npm run seed:review` (from `app/`, after the one-time super admin exists and with the reference server stopped) can populate `server/data/umuganda.db` with synthetic officers, households, attendance, audits, notices and human-decided fines. It is opt-in, idempotent, never imported by `server/index.mjs`, and described in `../REVIEW.md`.
+
 ## Roster import (M1.5)
 
 `#/import` accepts a CSV matching `TEMPLATE_COLUMNS` in `src/lib/roster.ts`. A template is downloadable from the import screen.

@@ -14,7 +14,8 @@
     "test:postgres": "node --disable-warning=ExperimentalWarning ../server/test-postgres.mjs",
     "test:hash": "node --disable-warning=ExperimentalWarning scripts/check-sync-parity.mjs",
     "test:attestation": "node --disable-warning=ExperimentalWarning scripts/check-attestation.mjs",
-    "test:roles": "node --disable-warning=ExperimentalWarning scripts/check-roles.mjs"
+    "test:roles": "node --disable-warning=ExperimentalWarning scripts/check-roles.mjs",
+    "seed:review": "node --disable-warning=ExperimentalWarning ../server/seed-review.mjs --local"
   },
   "dependencies": {
     "dexie": "^4.0.10",

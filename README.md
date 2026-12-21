@@ -9,8 +9,11 @@ A donor-facing investment proposal for a national design and three-district pilo
 
 | File | What it is |
 |---|---|
+| `REVIEW.md` | MINALOC technical-review quick start, local sample fixture, verification results |
 | `proposal.md` | The full proposal: 15 sections plus 7 annexes |
 | `logframe.csv` | Machine-readable results framework — import into Excel/Sheets |
+| `app/` | The offline-first PWA and bundled NISR geography |
+| `server/` | Local reference server, governance rules, Postgres contract |
 
 ## What changed from the earlier draft
 
