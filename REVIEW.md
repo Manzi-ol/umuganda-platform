@@ -42,6 +42,8 @@ Open <http://127.0.0.1:4173/>. Health endpoints:
 
 On a fresh database the UI asks for the **one-time super administrator**. That account is created locally; there is no shipped root password.
 
+Before exposing the server to anyone else, set `UMUGANDA_SETUP_TOKEN` so the first-root-account form requires a shared secret. On an isolated local review machine, completing setup immediately is sufficient (`server/index.mjs:10-14`).
+
 ### Optional local sample fixture
 
 Only after the single super admin has been created:
@@ -131,7 +133,7 @@ Swahili is intentionally absent pending professional translation; shipped langua
 
 - Household/village residency is the identity key; `nationalId` is optional and attribute-locked after creation.
 - Attendance integrity is a distribution and an audited accuracy figure, not a headline count.
-- Offline capture is scoped to Android/agent channels; USSD is capped at A0.
+- Offline capture and attestation levels are scoped to agent/Android-style channels in the data model; USSD is capped at A0 by policy. This repository is the web/PWA reference build — see section 8.
 - JWT/session token is a transport artifact, never an authentication factor. Opaque device-bound sessions: 12 h absolute / 30 min idle.
 - Village scoping fails closed; A2/A3 evidence must be attributed to the writing officer.
 - Duplicates are never auto-merged; merges are governance acts.
@@ -139,3 +141,16 @@ Swahili is intentionally absent pending professional translation; shipped langua
 - First run creates exactly one super admin. Public portal needs no account.
 - Fines are leader-proposed, decided by a different officer, only for unjustified absence, and never automatic.
 - Data stays on a local reference server inside Rwanda; the Postgres contract is for RISA-managed hosting. No foreign hosted runtime service is called.
+
+## 8. Known limits — state these plainly to reviewers
+
+These are honest scope boundaries, not hidden defects:
+
+1. **This is the reference web PWA, not the Android/USSD deployment.** `app/` is React/Vite/PWA and `server/` is the local Node/SQLite reference. The proposal's Android wrapper and USSD gateway are deployment targets, not code in this repository. `channel: 'ussd'` in an A0 record is a data label only — there is no live USSD integration here, so do not present it as one.
+2. **“Unjustified absence” is a workflow control, not a structured enum.** The UI requires the officer’s explicit checked statement and a reason; a different officer decides. The server does not classify the legal justification category. The statutory basis and ceiling remain `[TBC: … — MINALOC/Legal]`.
+3. **Public notices need a connection.** Geography is bundled and local, but `/api/public/feed` is server-authoritative; an offline device cannot cache a new notice. This is deliberate — a stale public notice is worse than no notice.
+4. **Session token storage is a known production hardening item.** The opaque bearer token is kept in browser localStorage; it is not a JWT and not an auth factor, but a production deployment should move it to secure storage / an HttpOnly cookie.
+5. **Foreign-officer queue items are held, not auto-merged.** The sync engine refuses to send a queued write under another officer’s session (`held`). There is no reassignment UI yet; this preserves attribution but needs an operator follow-up path.
+6. **Governance acts are append-only, not hash-chained.** Officer changes, notices and fine decisions have a plain governance table; record writes have the hash chain verified by `/api/audit/verify`. If MINALOC wants equal integrity for governance acts, that is a follow-up.
+7. **No live NIDA integration.** Duplicate handling is local (national ID or name + household + birth year) and skips conflicts for human handling; it never merges them.
+8. **Empty-page demo rows are UI-only fallbacks.** Four labelled example rows appear only when no real records exist. They are not written to IndexedDB, the SQLite server, or any API response. The local SQLite sample lives only under ignored `server/data/`; confirm with `git ls-files | Select-String 'server/data|app/dist|node_modules'` (no output expected).
